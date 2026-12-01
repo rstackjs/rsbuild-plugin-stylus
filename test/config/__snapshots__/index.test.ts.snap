@@ -1,0 +1,90 @@
+// Rstest Snapshot v1
+
+exports[`plugin-stylus config > should use the built-in CSS rules for Stylus when css is enabled 1`] = `
+[
+  {
+    "dependency": {
+      "not": "url",
+    },
+    "oneOf": [
+      {
+        "generator": {
+          "exportsConvention": "camel-case",
+          "localIdentName": "[path][name]__[local]-[hash:base64:6]",
+        },
+        "parser": {
+          "exportType": "text",
+        },
+        "resolve": {
+          "preferRelative": true,
+        },
+        "resourceQuery": /\\[\\?&\\]inline\\(\\?:&\\|=\\|\\$\\)/,
+        "type": "css/auto",
+        "use": [
+          {
+            "loader": "builtin:lightningcss-loader",
+            "options": {
+              "errorRecovery": true,
+              "targets": [
+                "chrome >= 107",
+                "edge >= 107",
+                "firefox >= 104",
+                "safari >= 16",
+              ],
+            },
+          },
+          {
+            "loader": "stylus-loader",
+            "options": {
+              "sourceMap": false,
+            },
+          },
+        ],
+      },
+      {
+        "resourceQuery": /\\[\\?&\\]raw\\(\\?:&\\|=\\|\\$\\)/,
+        "type": "asset/source",
+      },
+      {
+        "generator": {
+          "exportsConvention": "camel-case",
+          "localIdentName": "[path][name]__[local]-[hash:base64:6]",
+        },
+        "parser": {
+          "exportType": "link",
+          "namedExports": false,
+        },
+        "resolve": {
+          "preferRelative": true,
+        },
+        "sideEffects": true,
+        "type": "css/auto",
+        "use": [
+          {
+            "loader": "builtin:lightningcss-loader",
+            "options": {
+              "errorRecovery": true,
+              "targets": [
+                "chrome >= 107",
+                "edge >= 107",
+                "firefox >= 104",
+                "safari >= 16",
+              ],
+            },
+          },
+          {
+            "loader": "stylus-loader",
+            "options": {
+              "sourceMap": false,
+            },
+          },
+        ],
+      },
+    ],
+    "resolve": {
+      "preferRelative": true,
+    },
+    "test": /\\\\\\.styl\\(us\\)\\?\\$/,
+  },
+]
+`;
