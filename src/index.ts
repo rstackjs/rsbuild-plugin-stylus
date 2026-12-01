@@ -133,34 +133,37 @@ export const pluginStylus = (options?: PluginStylusOptions): RsbuildPlugin => ({
       };
 
       updateRules((rule, cssBranchRule, type) => {
-        // Copy the builtin CSS rules
-        if (type !== 'url') {
-          rule.sideEffects(true);
-        }
-        rule.resourceQuery(cssBranchRule.get('resourceQuery'));
-
-        for (const id of Object.keys(cssBranchRule.uses.entries())) {
-          const loader = cssBranchRule.uses.get(id);
-          const loaderPath = loader.get('loader');
-
-          if (!loaderPath) {
-            continue;
+        if (config.css) {
+          rule.cloneFrom(cssBranchRule);
+        } else {
+          if (type !== 'url') {
+            rule.sideEffects(true);
           }
+          rule.resourceQuery(cssBranchRule.get('resourceQuery'));
 
-          const options = loader.get('options') ?? {};
-          const clonedOptions = deepmerge<Record<string, unknown>>(
-            {},
-            options as Record<string, unknown>,
-          );
+          for (const id of Object.keys(cssBranchRule.uses.entries())) {
+            const loader = cssBranchRule.uses.get(id);
+            const loaderPath = loader.get('loader');
 
-          if (id === CHAIN_ID.USE.CSS) {
-            // add stylus-loader
-            const importLoaders = clonedOptions.importLoaders;
-            clonedOptions.importLoaders =
-              typeof importLoaders === 'number' ? importLoaders + 1 : 1;
+            if (!loaderPath) {
+              continue;
+            }
+
+            const options = loader.get('options') ?? {};
+            const clonedOptions = deepmerge<Record<string, unknown>>(
+              {},
+              options as Record<string, unknown>,
+            );
+
+            if (id === CHAIN_ID.USE.CSS) {
+              // add stylus-loader
+              const importLoaders = clonedOptions.importLoaders;
+              clonedOptions.importLoaders =
+                typeof importLoaders === 'number' ? importLoaders + 1 : 1;
+            }
+
+            rule.use(id).loader(loaderPath).options(clonedOptions);
           }
-
-          rule.use(id).loader(loaderPath).options(clonedOptions);
         }
 
         rule
