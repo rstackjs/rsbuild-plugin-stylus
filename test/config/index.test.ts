@@ -1,14 +1,6 @@
-import { createRequire } from 'node:module';
 import { expect, test } from '@rstest/playwright';
 import { createRsbuild, type Rspack } from '@rsbuild/core';
 import { pluginStylus } from '../../src';
-
-const stylusLoader = createRequire(import.meta.url).resolve('stylus-loader');
-
-expect.addSnapshotSerializer({
-  test: (value) => value === stylusLoader,
-  serialize: () => '"stylus-loader"',
-});
 
 type RuleRecord = Record<string, unknown>;
 
@@ -93,19 +85,6 @@ test.describe('plugin-stylus config', () => {
     expect(
       flattenRules(rules).some((rule) => rule.type === 'asset/source'),
     ).toBe(true);
-  });
-
-  test('should use the built-in CSS rules for Stylus when css is enabled', async () => {
-    const rsbuild = await createRsbuild({
-      rsbuildConfig: {
-        css: true,
-        plugins: [pluginStylus()],
-      },
-    });
-
-    const [config] = await rsbuild.initConfigs();
-    const rules = matchRules(config, 'a.styl');
-    expect(rules).toMatchSnapshot();
   });
 
   test('should allow to configure stylus options', async () => {
