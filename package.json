@@ -35,7 +35,7 @@
     "stylus-loader": "8.1.3"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.3.7",
+    "@rsbuild/core": "^2.3.8",
     "@rsbuild/plugin-rem": "^1.0.5",
     "@rstackjs/test-utils": "^0.2.0",
     "@rstest/playwright": "^0.11.11",

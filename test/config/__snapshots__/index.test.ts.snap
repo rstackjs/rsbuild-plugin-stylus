@@ -13,7 +13,11 @@ exports[`plugin-stylus config > should use the built-in CSS rules for Stylus whe
           "localIdentName": "[path][name]__[local]-[hash:base64:6]",
         },
         "parser": {
+          "container": false,
+          "customIdents": false,
+          "dashedIdents": false,
           "exportType": "text",
+          "grid": false,
         },
         "resolve": {
           "preferRelative": true,
@@ -51,7 +55,11 @@ exports[`plugin-stylus config > should use the built-in CSS rules for Stylus whe
           "localIdentName": "[path][name]__[local]-[hash:base64:6]",
         },
         "parser": {
+          "container": false,
+          "customIdents": false,
+          "dashedIdents": false,
           "exportType": "link",
+          "grid": false,
           "namedExports": false,
         },
         "resolve": {
