@@ -109,10 +109,11 @@ export const pluginStylus = (options?: PluginStylusOptions): RsbuildPlugin => ({
       // Inline Stylus for `?inline` imports
       const stylusInlineRule = getRule(STYLUS_INLINE);
 
-      // Raw Stylus for `?raw` imports
-      getRule(STYLUS_RAW)
-        .type('asset/source')
-        .resourceQuery(getRule(CSS_RAW).get('resourceQuery'));
+      // Older versions of Rsbuild need an explicit rule for `?raw` imports.
+      const cssRawQuery = cssRule.oneOfs.get(CSS_RAW)?.get('resourceQuery');
+      if (cssRawQuery) {
+        getRule(STYLUS_RAW).type('asset/source').resourceQuery(cssRawQuery);
+      }
 
       // Main Stylus transform
       const stylusMainRule = getRule(STYLUS_MAIN);
