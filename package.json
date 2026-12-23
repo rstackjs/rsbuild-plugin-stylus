@@ -1,6 +1,6 @@
 {
   "name": "@rsbuild/plugin-stylus",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Stylus plugin for Rsbuild",
   "repository": "https://github.com/rstackjs/rsbuild-plugin-stylus",
   "homepage": "https://github.com/rstackjs/rsbuild-plugin-stylus#readme",
